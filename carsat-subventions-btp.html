@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subventions CARSAT — Équipements BTP | Groupe Indigo</title>
+<style>
+:root{
+  --orange:#F7931E;
+  --dark:#2C2C2C;
+  --gray:#6B7280;
+  --bg:#F7F7F5;
+  --white:#FFFFFF;
+  --border:#E5E1DA;
+  --green:#2E7D32;
+  --greenbg:#EAF5EA;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Gilroy',Calibri,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.5;
+}
+.app{max-width:1180px;margin:0 auto;padding:24px 20px 60px;}
+
+header.top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;flex-wrap:wrap;gap:12px;
+}
+header.top .brand{display:flex;align-items:center;gap:12px;}
+header.top .brand .badge{
+  width:44px;height:44px;border-radius:10px;background:var(--orange);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;
+}
+header.top h1{font-size:20px;color:var(--dark);}
+header.top p{font-size:13px;color:var(--gray);margin-top:2px;}
+
+.search-bar{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
+.search-bar input[type="text"]{
+  flex:1;min-width:220px;padding:12px 16px;border:2px solid var(--border);
+  border-radius:10px;font-size:15px;font-family:inherit;color:var(--dark);background:var(--white);
+}
+.search-bar input[type="text"]:focus{outline:none;border-color:var(--orange);}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+.chip{
+  padding:8px 14px;border-radius:20px;border:1.5px solid var(--border);
+  background:var(--white);font-size:13px;color:var(--dark);cursor:pointer;
+  white-space:nowrap;font-weight:600;transition:all .15s;
+}
+.chip.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+.chip:hover{border-color:var(--orange);}
+
+.category-block{margin-bottom:30px;}
+.category-title{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  padding-bottom:8px;border-bottom:2px solid var(--orange);
+}
+.category-title .icon{font-size:22px;}
+.category-title h2{font-size:16px;color:var(--dark);text-transform:uppercase;letter-spacing:.03em;}
+.category-title .count{font-size:12px;color:var(--gray);font-weight:600;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
+.card{
+  background:var(--white);border:1.5px solid var(--border);border-radius:12px;
+  padding:16px;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:8px;
+}
+.card:hover{border-color:var(--orange);box-shadow:0 4px 14px rgba(247,147,30,.15);transform:translateY(-2px);}
+.card .emoji{font-size:28px;}
+.card .name{font-weight:700;font-size:14.5px;color:var(--dark);}
+.card .aide-name{font-size:12px;color:var(--gray);}
+.card .tag{
+  display:inline-block;font-size:11px;font-weight:700;color:var(--orange);
+  background:#FFF4E5;padding:3px 8px;border-radius:6px;margin-top:2px;width:fit-content;
+}
+
+.empty-state{text-align:center;padding:50px 20px;color:var(--gray);}
+
+#detailView{display:none;}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;background:none;border:none;
+  color:var(--orange);font-weight:700;font-size:14px;cursor:pointer;margin-bottom:16px;padding:8px 0;
+}
+.detail-card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:32px;}
+.detail-header{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  border-bottom:3px solid var(--orange);padding-bottom:18px;margin-bottom:20px;flex-wrap:wrap;
+}
+.detail-header .titleblock{display:flex;gap:14px;align-items:flex-start;}
+.detail-header .emoji-big{font-size:38px;}
+.detail-header h2{font-size:22px;color:var(--dark);margin-bottom:4px;}
+.detail-header .subcat{font-size:12.5px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+.print-btn{background:var(--dark);color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap;}
+.print-btn:hover{background:#000;}
+
+.section-block{margin-bottom:22px;}
+.section-block h3{
+  font-size:14px;color:var(--orange);text-transform:uppercase;letter-spacing:.03em;
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.section-block h3 .num{
+  background:var(--orange);color:#fff;width:20px;height:20px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
+}
+.section-block .content{font-size:14px;color:var(--dark);}
+.section-block ul{padding-left:20px;margin-top:6px;}
+.section-block li{margin-bottom:4px;}
+
+.aide-name-big{font-weight:800;font-size:16px;color:var(--dark);margin-bottom:4px;}
+.taux-box{
+  background:var(--greenbg);border:1.5px solid var(--green);border-radius:10px;
+  padding:14px 16px;display:flex;flex-wrap:wrap;gap:20px;
+}
+.taux-box .item{min-width:140px;}
+.taux-box .item .label{font-size:11px;color:var(--gray);text-transform:uppercase;font-weight:700;}
+.taux-box .item .val{font-size:15px;font-weight:800;color:var(--green);}
+
+.to-verify{color:#B45309;background:#FEF3E2;border:1px dashed #E8A33D;padding:2px 8px;border-radius:6px;font-size:12.5px;font-weight:700;display:inline-block;}
+.confirmed-none{color:#7A1F1F;background:#FBE9E9;border:1px dashed #C97A7A;padding:2px 8px;border-radius:6px;font-size:12.5px;font-weight:700;display:inline-block;}
+
+.source-link{display:inline-flex;align-items:center;gap:6px;color:var(--orange);font-weight:700;text-decoration:none;font-size:14px;}
+.source-link:hover{text-decoration:underline;}
+
+.simulator{background:#FBFAF7;border:1.5px solid var(--orange);border-radius:12px;padding:18px 20px;margin-bottom:22px;}
+.simulator h3{color:var(--dark);font-size:14px;text-transform:uppercase;margin-bottom:10px;letter-spacing:.03em;}
+.simulator .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;}
+.simulator label{font-size:12.5px;color:var(--gray);font-weight:700;display:block;margin-bottom:4px;}
+.simulator input[type="number"]{padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:15px;width:200px;font-family:inherit;}
+.simulator .result{background:var(--white);border-radius:10px;padding:14px 18px;border:1.5px solid var(--border);flex:1;min-width:220px;}
+.simulator .result .big{font-size:26px;font-weight:800;color:var(--orange);}
+.simulator .result .small{font-size:12px;color:var(--gray);margin-top:2px;}
+.simulator .warn{font-size:12px;color:#B45309;margin-top:8px;}
+
+@media print{
+  header.top, .search-bar, .filter-chips, .back-btn, .print-btn, #homeView, .simulator{display:none !important;}
+  body{background:#fff;}
+  .detail-card{border:none;padding:0;}
+  .app{max-width:100%;padding:0;}
+  .section-block{page-break-inside:avoid;}
+}
+
+footer.app-footer{margin-top:40px;text-align:center;font-size:12px;color:var(--gray);border-top:1px solid var(--border);padding-top:16px;}
+
+.tabs{display:flex;gap:8px;margin-bottom:22px;border-bottom:2px solid var(--border);}
+.tab-btn{
+  background:none;border:none;padding:10px 18px;font-size:14px;font-weight:700;color:var(--gray);
+  cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;
+}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange);}
+.tab-btn:hover{color:var(--dark);}
+
+.recap-card{
+  background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:16px;
+}
+.recap-card .recap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.recap-card .recap-title{font-weight:800;font-size:16px;color:var(--dark);}
+.recap-card .recap-cats{display:flex;gap:6px;flex-wrap:wrap;}
+.recap-card .recap-cat-tag{font-size:11px;font-weight:700;color:var(--gray);background:#F1F0EC;padding:3px 9px;border-radius:6px;}
+.recap-card .recap-taux{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;padding:10px 14px;background:var(--greenbg);border-radius:8px;}
+.recap-card .recap-taux .item .label{font-size:10.5px;color:var(--gray);text-transform:uppercase;font-weight:700;}
+.recap-card .recap-taux .item .val{font-size:13.5px;font-weight:800;color:var(--green);}
+.recap-card .recap-finance{font-size:13.5px;color:var(--dark);margin-top:6px;}
+.recap-card .recap-finance ul{padding-left:20px;margin-top:6px;}
+.recap-card .recap-finance li{margin-bottom:3px;}
+.recap-card .recap-link{margin-top:10px;display:inline-block;font-size:13px;color:var(--orange);font-weight:700;text-decoration:none;}
+.recap-card .recap-link:hover{text-decoration:underline;}
+.recap-intro{font-size:13px;color:var(--gray);margin-bottom:18px;}
+
+.contrat-prevention-card{
+  background:#EEF4FB;border:1.5px solid #4A7FB5;border-radius:12px;padding:20px 22px;margin-bottom:24px;
+}
+.contrat-prevention-card .cp-title{font-weight:800;font-size:16px;color:#1F4A73;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.contrat-prevention-card .cp-badge{font-size:10.5px;font-weight:700;color:#1F4A73;background:#D6E4F3;padding:3px 9px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em;}
+.contrat-prevention-card .cp-body{font-size:13.5px;color:var(--dark);margin-top:10px;}
+.contrat-prevention-card .cp-body ul{padding-left:20px;margin-top:6px;}
+.contrat-prevention-card .cp-body li{margin-bottom:4px;}
+.contrat-prevention-card .cp-link{margin-top:10px;display:inline-block;font-size:13px;color:#1F4A73;font-weight:700;text-decoration:none;}
+.contrat-prevention-card .cp-link:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <div class="badge">I</div>
+      <div>
+        <h1>Subventions CARSAT — Équipements BTP</h1>
+        <p>Groupe Indigo · Identifiez en un clic si votre achat est subventionnable</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs" id="mainTabs">
+    <button class="tab-btn active" data-view="equip">📋 Par équipement</button>
+    <button class="tab-btn" data-view="recap">📊 Récap des aides</button>
+  </div>
+
+  <div id="recapView" style="display:none;"></div>
+
+  <div id="homeView">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Rechercher un équipement (ex. chariot, échafaudage, cabine peinture, amiante, soudage...)">
+    </div>
+    <div class="filter-chips" id="filterChips"></div>
+    <div id="gridContainer"></div>
+  </div>
+
+  <div id="detailView"></div>
+
+  <footer class="app-footer">
+    Données basées sur les fiches CARSAT Sud-Est, ameli.fr (Assurance Maladie – Risques professionnels) et les conditions d'attribution / cahiers des charges officiels (versions janvier-mai 2026), consultés en juillet 2026.
+    Les subventions Prévention évoluent régulièrement (budgets limités, révisions annuelles) : vérifiez toujours le montant, le cahier des charges
+    et la disponibilité budgétaire avant tout engagement via <a href="https://www.net-entreprises.fr" target="_blank" style="color:var(--orange);font-weight:700;">net-entreprises.fr</a> ou auprès de votre Carsat.
+    Confirmé : aucune subvention CARSAT dédiée n'a été identifiée à ce jour pour le bruit ou les lignes de vie / dispositifs d'ancrage anti-chute pris isolément.
+  </footer>
+
+</div>
+
+<script>
+const CATEGORIES = [
+  {id:'tms', label:'TMS / Ergonomie (FIPU)', icon:'🏋️'},
+  {id:'chutes', label:'Chutes de hauteur / plain-pied', icon:'🪜'},
+  {id:'chimique', label:'Risque chimique / poussières', icon:'🧪'},
+  {id:'locaux', label:'Locaux / trajets', icon:'🏗️'},
+  {id:'formation', label:'Formation & accompagnement (RPS)', icon:'🎓'},
+];
+
+// ============ DONNÉES ÉQUIPEMENTS ============
+const EQUIPMENTS = [
+
+  // ============ TMS / ERGONOMIE (FIPU) ============
+  {
+    id:'chariot-manut', name:'Chariot de manutention automoteur / transpalette électrique', emoji:'🚜', category:'tms',
+    keywords:'chariot élévateur fenwick gerbeur transpalette électrique manutention',
+    aideNom:'Subvention Prévention des risques ergonomiques (FIPU) — volet Équipements',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+    taux:'70 % des investissements', plafond:'25 000 € sur la période 2024-2027 (75 000 € cumulés tous investissements pour les entreprises de -200 salariés)',
+    plancher:'500 € de subvention minimum (investissement minimum 715 € HT)',
+    cahier:[
+      'Chariots de manutention automoteurs à conducteur accompagnant — tonnage limité à 2 tonnes',
+      'Chariots de manutention automoteurs à conducteur porté (assis ou debout) — tonnage limité à 2 tonnes',
+      'Tracteurs pousseurs et timons électriques, roues motorisées',
+      'Rolls, bacs et chariots de picking à niveau constant (mécanisme de fond mobile asservi au poids de la charge)',
+      'Équipement neuf, conforme à la réglementation (ex. NF EN 12674-2:2002 ou NF EN 1757:2022 pour rolls/bacs)',
+      'Catégories CACES R.489 concernées : 1A, 1B, 3 (préconisation R.515)',
+    ],
+    eligibilite:['Toutes entreprises régime général, tous secteurs/tailles','Cotisations Urssaf à jour, DUERP à jour (< 1 an)','Ne pas bénéficier d\'un contrat de prévention en cours (ni dans les 2 ans)','Ne pas dépasser le plafond de minimis de 300 000 €','Les entreprises relevant d\'une branche ayant conclu un accord étendu sur la prévention des risques ergonomiques bénéficient de taux de prise en charge valorisés, pouvant aller jusqu\'à 85 %'],
+    pieces:['Facture acquittée ou attestation de service fait avant le 31/12','Attestation fournisseur de conformité au cahier des charges','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Dépôt en ligne via le Compte Entreprise sur net-entreprises.fr, après l\'achat. Budget limité, traitement par ordre chronologique d\'arrivée.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+  },
+  {
+    id:'table-elevatrice', name:'Table élévatrice motorisée / plateforme à maçonner / recette à matériaux', emoji:'🛗', category:'tms',
+    aideNom:'Subvention Prévention des risques ergonomiques (FIPU) — volet Équipements',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+    taux:'70 % des investissements', plafond:'25 000 € sur la période 2024-2027', plancher:'500 € de subvention minimum (investissement minimum 715 € HT)',
+    cahier:['Tables élévatrices destinées à mettre à niveau de façon motorisée des charges (objets, équipements, personnes) pour prévenir manutention manuelle et postures pénibles','Accessoires décrits dans les cahiers des charges des tables élévatrices également finançables','Exclusion : mobiliers de bureau réglables en hauteur ; plateaux uniquement destinés à surmonter des dénivellations','Conformité à la réglementation et aux normes de conception applicables'],
+    eligibilite:['Toutes entreprises régime général, tous secteurs/tailles','Urssaf à jour, DUERP à jour (< 1 an)','Ne pas bénéficier d\'un contrat de prévention en cours (ni dans les 2 ans)','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture acquittée ou attestation de service fait','Attestation fournisseur de conformité','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Dépôt en ligne sur net-entreprises.fr (Compte Entreprise), après achat.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+  },
+  {
+    id:'diable-brouette', name:'Diable monte-escalier électrique / brouette électrique / tracteur pousseur', emoji:'🧰', category:'tms',
+    aideNom:'Subvention Prévention des risques ergonomiques (FIPU) — volet Équipements',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+    taux:'70 % des investissements', plafond:'25 000 € sur la période 2024-2027', plancher:'500 € de subvention minimum (investissement minimum 715 € HT)',
+    cahier:['Tracteurs pousseurs et timons électriques, roues motorisées','Diables monte-escaliers électriques','Brouettes électriques','Équipement neuf, conforme à la réglementation applicable','<span class="to-verify">Spécifications techniques détaillées (charge max, dimensions) : à vérifier auprès de la CARSAT</span>'],
+    eligibilite:['Toutes entreprises régime général, tous secteurs/tailles','Urssaf à jour, DUERP à jour (< 1 an)','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture acquittée ou attestation de service fait','Attestation fournisseur de conformité','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Dépôt en ligne sur net-entreprises.fr après achat.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+  },
+  {
+    id:'potence-portique', name:'Potence de levage / portique et pont roulant / palonnier / monte-charge', emoji:'🏗️', category:'tms',
+    aideNom:'Subvention Prévention des risques ergonomiques (FIPU) — volet Équipements',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+    taux:'70 % des investissements', plafond:'25 000 € sur la période 2024-2027', plancher:'500 € de subvention minimum (investissement minimum 715 € HT)',
+    cahier:['Potences de levage fixes — tonnage limité à 2 tonnes','Portiques et ponts roulants — tonnage limité à 2 tonnes','Palonniers, préhenseurs, tubes de levage — tonnage limité à 2 tonnes','Monte-charges pour déménagement, restauration/métiers de bouche et construction','Combinaison possible palonnier + potence/portique/pont roulant/transpalette électrique (respecter chaque cahier des charges)','Vérifier l\'adéquation des structures support à la charge totale'],
+    eligibilite:['Toutes entreprises régime général, tous secteurs/tailles','Urssaf à jour, DUERP à jour (< 1 an)','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture acquittée ou attestation de service fait','Attestation fournisseur de conformité','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Dépôt en ligne sur net-entreprises.fr après achat.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/prevention-risques-ergonomiques/equipements',
+  },
+  {
+    id:'outillage-antivibratile', name:'Outillage portatif anti-vibratile (perforateur, brise-béton, tronçonneuse)', emoji:'🔨', category:'tms',
+    aideNom:'Subvention Prévention « TOP BTP »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+    taux:'50 % du montant HT des équipements', plafond:'25 000 € HT', plancher:'1 000 € (500 € HT selon d\'autres sources — <span class="to-verify">montant exact à vérifier</span>)',
+    cahier:['Outillage portatif anti-vibratile : perforateur, brise-béton, tronçonneuse','Radiocommande pour machines guidées à la main','<span class="to-verify">Cahier des charges technique détaillé (annexe TOP BTP) : à vérifier auprès de la CARSAT</span>'],
+    eligibilite:['Entreprises de 1 à 49 salariés du secteur BTP (CTN B), constructeurs de maisons individuelles','Régime général, DUERP à jour','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture ou devis conforme au cahier des charges','Attestation Urssaf de vigilance (< 6 mois)','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Réservation en ligne recommandée sur net-entreprises.fr avant achat, ou demande directe après achat selon disponibilité budgétaire.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+  },
+
+  // ============ CHUTES DE HAUTEUR / PLAIN-PIED ============
+  {
+    id:'echafaudage-mds', name:'Échafaudage de pied MDS / échafaudage roulant MDS', emoji:'🪜', category:'chutes',
+    keywords:'echafaudage roulant pied MDS',
+    aideNom:'Subvention Prévention « TOP BTP »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+    taux:'50 % du montant HT', plafond:'25 000 € HT', plancher:'1 000 € (500 € HT selon certaines sources — <span class="to-verify">à vérifier</span>)',
+    cahier:['Échafaudage de pied « Montage et Démontage en Sécurité » (MDS) : limité à 1 ensemble de même modèle/fabricant','OU échafaudage roulant MDS : limité à 3 unités','Admis à la marque NF, conforme au cahier des charges (annexe TOP BTP)','Options cumulables associées à l\'achat : remorque avec rack (1 unité max) ; escaliers d\'accès (5 unités max)','Normes : NF EN 1004-1, EN 131-7, EN 12810, EN 12811'],
+    eligibilite:['Entreprises de 1 à 49 salariés du BTP (CTN B)','Constructeurs de maisons individuelles (n° de risque 70.3 AD)','Régime général, DUERP à jour, informer le CSE des investissements prévus','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture ou devis avec mention de conformité au cahier des charges','Attestation Urssaf de vigilance (< 6 mois)','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Réservation en ligne recommandée via net-entreprises.fr avant achat (confirmation sous 2 mois max) ; demande directe possible après achat selon disponibilité budgétaire.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+  },
+  {
+    id:'plateforme-travail-hauteur', name:'Plateforme de travail en hauteur (PIR / PIRL) / Micro-PEMP', emoji:'📐', category:'chutes',
+    aideNom:'Subvention Prévention Chutes',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-chutes/prevention-chutes',
+    taux:'50 % du montant des investissements', plafond:'25 000 € HT sur la période 2023-2028', plancher:'500 à 1 000 € selon les sources (investissement minimum 715 € HT) — <span class="to-verify">montant exact à confirmer</span>',
+    cahier:['Plateforme Individuelle Roulante (PIR), Plateforme Individuelle Roulante Légère (PIRL)','Micro PEMP de faible largeur (90 cm maximum)','EMER (Équipement Mobile de Mise en Rayon)','Depuis le 1er janvier 2026 : micro-PEMP et PIR/PIRL ne sont plus financées par TOP BTP — elles relèvent désormais de Prévention Chutes','Conformité au cahier des charges (Annexe 4) et à la liste du matériel (Annexe 5)'],
+    eligibilite:['Entreprises de 1 à 49 salariés, tous secteurs','Régime général, Urssaf à jour (attestation de vigilance < 6 mois)','DUERP à jour, pas de contrat de prévention en cours (ni dans les 2 ans)','Adhérer à un SPST, informer les IRP si présents'],
+    pieces:['Attestation de vigilance Urssaf (< 6 mois)','Attestation de non-assujettissement à la TVA (si concerné)','Déclaration sur l\'honneur "minimis"','RIB en PDF','Facture(s) avec mention de conformité au cahier des charges'],
+    demarche:'Réservation en ligne sur net-entreprises.fr (Compte AT/MP) : confirmation sous 2 mois maximum, puis 6 mois pour transmettre les justificatifs d\'achat.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-chutes/prevention-chutes',
+    sourceComplementaire:'https://www.ameli.fr/sites/default/files/Documents/Annexe%205_liste%20du%20mat%C3%A9riel%20PIRL-PIL_SP%20chutes_02-2026.pdf',
+  },
+  {
+    id:'garde-corps-protections', name:'Garde-corps / protections collectives contre les chutes de hauteur', emoji:'🛡️', category:'chutes',
+    aideNom:'Subvention régionale « Locaux + sûrs » (Carsat Sud-Est)',
+    aideLien:'https://www.carsat-sudest.fr/home/entreprises/prevenir-vos-risques-pros/financer-vos-actions-de-preventi/subv-1-49-salaries/locaux-plus-surs.html',
+    taux:'50 % de l\'investissement HT', plafond:'25 000 € HT', plancher:'500 à 1 000 € selon les sources — <span class="to-verify">à confirmer auprès de la CARSAT Sud-Est</span>',
+    cahier:['Fourniture et pose de protections collectives en périphérie de bâtiment : garde-corps, rambardes, barrières rigides, en bordure de toitures, terrasses, plateformes ou zones en hauteur','Objectif : prévenir les chutes de hauteur et sécuriser l\'accès à ces zones','Cahier des charges dédié "Protections collectives contre les chutes de hauteur"','Pour les protections de trémies/passerelles de chantier spécifiquement BTP, voir la fiche TOP BTP'],
+    eligibilite:['TPE de tous secteurs, 1 à 49 salariés, régime général','Aide mobilisable jusqu\'au 15 octobre 2028 (Carsat Sud-Est)','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Formulaire de demande via le Compte AT/MP','Devis détaillé conforme au cahier des charges','Attestation du chef d\'entreprise','Justificatifs d\'achat (factures acquittées)'],
+    demarche:'Demande en ligne sur net-entreprises.fr (Compte AT/MP), réservation recommandée avant commande.',
+    source:'https://www.carsat-sudest.fr/home/entreprises/prevenir-vos-risques-pros/financer-vos-actions-de-preventi/subv-1-49-salaries/locaux-plus-surs.html',
+  },
+  {
+    id:'protections-tremies-passerelles', name:'Protections de trémies / accès provisoires / passerelles de chantier', emoji:'🚧', category:'chutes',
+    aideNom:'Subvention Prévention « TOP BTP »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+    taux:'50 % du montant HT', plafond:'25 000 € HT', plancher:'1 000 € (500 € HT selon d\'autres sources — <span class="to-verify">à vérifier</span>)',
+    cahier:['Protections des trémies d\'escalier et d\'ascenseurs','Accès provisoires','Passerelles d\'accès, de franchissement ou de chargement/déchargement','Quais de chargement/déchargement pour cheminement piéton','Podiums de lavage pour bennes à béton','Plateformes d\'accès et de travail aux prémurs, plateformes d\'accès en fond de fouille','Conforme au cahier des charges annexé aux conditions d\'attribution TOP BTP'],
+    eligibilite:['Entreprises de 1 à 49 salariés du BTP (CTN B), constructeurs de maisons individuelles','Régime général, DUERP à jour','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture ou devis conforme au cahier des charges','Attestation Urssaf de vigilance (< 6 mois)','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Réservation en ligne recommandée sur net-entreprises.fr avant achat, ou demande directe selon disponibilité budgétaire.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+  },
+  {
+    id:'blindages-legers', name:'Blindages légers manuportables / garde-corps de blindage (tranchées)', emoji:'⛏️', category:'chutes',
+    aideNom:'Subvention Prévention « TOP BTP »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+    taux:'50 % du montant HT', plafond:'25 000 € HT', plancher:'1 000 € (500 € HT selon d\'autres sources — <span class="to-verify">à vérifier</span>)',
+    cahier:['Blindages légers manuportables (prévention du risque d\'ensevelissement en tranchée)','Garde-corps de blindage, pinces pour garde-corps de blindage (réservés aux détenteurs de blindages)','<span class="to-verify">Détail technique complet du cahier des charges à vérifier auprès de la CARSAT</span>'],
+    eligibilite:['Entreprises de 1 à 49 salariés du BTP (CTN B)','Régime général, DUERP à jour','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture ou devis conforme au cahier des charges','Attestation Urssaf de vigilance','Déclaration sur l\'honneur "minimis"','RIB'],
+    demarche:'Réservation en ligne recommandée sur net-entreprises.fr avant achat.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+  },
+
+  // ============ RISQUE CHIMIQUE / POUSSIÈRES ============
+  {
+    id:'captage-cabine-peinture', name:'Cabine de peinture (application par pulvérisation)', emoji:'🎨', category:'chimique',
+    aideNom:'Subvention Prévention « Captage cabine de peinture »',
+    aideLien:'https://www.ameli.fr/llle-et-vilaine/entreprise/sante-travail/aides-financieres/subventions-nationales/captage-cabine-peinture',
+    taux:'70 % du montant HT des sommes engagées pour les équipements, la formation et la vérification',
+    plafond:'25 000 € par établissement (SIRET) — une entreprise multi-établissements peut faire une demande par établissement',
+    plancher:'500 € de subvention minimum',
+    cahier:[
+      'Conformité obligatoire à la norme NF EN 16985 (2018) « Cabines d\'application par pulvérisation de produits de revêtement organiques — Prescriptions de sécurité »',
+      'Cabine à ventilation verticale ou horizontale ; fermée ou ouverte',
+      'Si l\'opérateur doit tourner autour du subjectile : seule une cabine fermée à ventilation verticale descendante est autorisée',
+      'Zone de travail interne ≥ 1 m de chaque côté du plus grand subjectile pouvant être traité',
+      'Cabine à ventilation horizontale ouverte en face avant : l\'opérateur doit toujours être à l\'intérieur, dans le flux d\'air neuf',
+      'Critères aérauliques : ventilation horizontale (ouverte ou fermée) — vitesse moyenne du flux ≥ 0,5 m/s, aucun point < 0,4 m/s ; ventilation verticale — vitesse moyenne ≥ 0,30 m/s, aucun point < 0,25 m/s (mesurée à 1 m du plancher)',
+      'Ouvertures permanentes (convoyeurs, etc.) : vitesse du flux perpendiculaire ≥ 0,4 m/s',
+      'Vérification obligatoire post-installation par organisme accrédité/agréé indépendant : performances aérauliques, acoustiques, éclairage, continuité électrique et mise à la terre',
+      'Ne concerne pas les opérations de poudrage/sablage',
+    ],
+    eligibilite:[
+      'Sociétés et associations (organismes de la fonction publique exclus)',
+      'Implantées en France métropolitaine et DOM',
+      'Cotisant au régime général de la Sécurité sociale en tant qu\'employeur',
+      'Effectif national compris entre 1 et 49 salariés (selon le SIREN)',
+      'À jour des cotisations AT/MP',
+      'Ne pas dépasser le plafond de minimis de 300 000 € sur 3 ans',
+      'Adhérent à un service de prévention et de santé au travail (SPST)',
+      'DUER réalisé et mis à jour depuis < 1 an (exonération de mise à jour annuelle pour les entreprises de moins de 11 salariés)',
+      'Ne pas faire l\'objet d\'une injonction ou cotisation supplémentaire en cours',
+      'Informer les représentants du personnel des investissements prévus et de la demande de financement',
+    ],
+    pieces:[
+      'Formulaire de demande de subvention',
+      'Attestation Urssaf de vigilance (< 6 mois)',
+      'Attestation de non-assujettissement à la TVA (si concerné)',
+      'RIB en PDF',
+      'Devis détaillé conforme au cahier des charges (à la réservation)',
+      'Bon(s) de commande conforme(s) au(x) cahier(s) des charges (à la validation de réservation)',
+      'Facture(s) acquittée(s) détaillée(s) + bon(s) de livraison + relevés bancaires (au versement)',
+      'Déclaration sur l\'honneur "minimis"',
+      'Devis de la vérification par organisme accrédité/agréé (à la réservation)',
+      'Attestation sur l\'honneur de l\'employeur (information/formation/maintien en bon état/vérification annuelle)',
+      'Rapport de vérification de conformité (aéraulique, acoustique, éclairage, continuité électrique/mise à la terre), fourni au versement',
+    ],
+    demarche:'Subvention accessible uniquement sur réservation (aucune demande directe sans réservation possible). Réservation en ligne via le Compte Entreprise sur net-entreprises.fr (rubrique « Votre entreprise > Demander une subvention ») avec devis + pièces d\'éligibilité. La caisse régionale confirme la réservation sous 2 mois maximum. Le bon de commande doit être transmis dans les 2 mois suivants pour valider définitivement la réservation. Demandes recevables garanties jusqu\'à 6 mois, délai pour envoyer les documents de versement. Subvention en vigueur depuis le 1er juillet 2024 (version conditions d\'attribution : janvier 2026).',
+    source:'https://www.ameli.fr/llle-et-vilaine/entreprise/sante-travail/aides-financieres/subventions-nationales/captage-cabine-peinture',
+  },
+  {
+    id:'box-preparation-peinture', name:'Box / laboratoire de préparation peinture + nettoyage automatique des outils', emoji:'🧴', category:'chimique',
+    aideNom:'Subvention Prévention « Captage préparation / nettoyage peinture »',
+    aideLien:'https://www.ameli.fr/bouches-du-rhone/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/box-preparation',
+    taux:'70 % du montant HT des sommes engagées pour les équipements, la formation et la vérification (même famille de conditions que « Captage cabine de peinture »)',
+    plafond:'25 000 € par établissement (SIRET)',
+    plancher:'500 € de subvention minimum',
+    cahier:[
+      'Box ou laboratoire de préparation ventilé mécaniquement selon 2 principes possibles : flux vertical descendant (soufflage plafond intégral + sol aspirant) ou flux horizontal',
+      'Conformité obligatoire à la norme NF T35-014 (2022)',
+      'En configuration flux vertical descendant : vitesse moyenne du flux d\'air ≥ 0,3 m/s, aucun point < 0,25 m/s — permet de traiter l\'intégralité des sources de pollution du poste de pesée/mélange sans dispositif de captage localisé additionnel',
+      'Essais de teinte : doivent obligatoirement être réalisés dans la cabine de peinture (pas dans le box)',
+      'Équipement de nettoyage automatique des outils : enceinte fermée avec inter-verrouillage interdisant l\'ouverture pendant le cycle ; ventilation forcée en dépression pendant le cycle ; temporisation du moto-ventilateur après le cycle ; vitesse moyenne du flux d\'air entrant ≥ 0,5 m/s (aucun point < 0,4 m/s) à l\'ouverture de l\'enceinte',
+      'Rejet d\'air à l\'extérieur du bâtiment, en tenant compte du positionnement (entrées d\'air, ouvertures, vent dominant) pour éviter la réintroduction de polluants',
+      'Clapets anti-retour obligatoires si raccordement au réseau du box de préparation',
+    ],
+    eligibilite:[
+      'Sociétés et associations (fonction publique exclue)',
+      'Implantées en France métropolitaine et DOM',
+      'Cotisant au régime général en tant qu\'employeur, effectif national 1 à 49 salariés',
+      'À jour des cotisations AT/MP, adhérent à un SPST',
+      'DUER à jour (< 1 an, exonération < 11 salariés)',
+      'Ne pas dépasser le plafond de minimis de 300 000 € sur 3 ans',
+      'Ne pas faire l\'objet d\'une injonction/cotisation supplémentaire ; informer les IRP',
+    ],
+    pieces:[
+      'Formulaire de demande, attestation Urssaf de vigilance (< 6 mois)',
+      'Attestation de non-assujettissement à la TVA (si concerné), RIB en PDF',
+      'Devis détaillé conforme au cahier des charges (réservation) puis bon de commande (validation)',
+      'Facture(s) acquittée(s), bon(s) de livraison, relevés bancaires (versement)',
+      'Déclaration sur l\'honneur "minimis"',
+      'Rapport de vérification de conformité par organisme accrédité (performances, éclairage, électrique)',
+    ],
+    demarche:'Réservation en ligne via le Compte Entreprise sur net-entreprises.fr avant achat. Confirmation sous 2 mois maximum, bon de commande à transmettre dans les 2 mois, versement après vérification des pièces (délai maximum 6 mois après réservation).',
+    source:'https://www.ameli.fr/bouches-du-rhone/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/box-preparation',
+  },
+  {
+    id:'captage-zone-preparation', name:'Enceinte de préparation ventilée (ponçage, préparation de surfaces — hors peinture)', emoji:'🌀', category:'chimique',
+    aideNom:'Subvention Prévention « Captage zone de préparation »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-zone-preparation',
+    taux:'50 % du montant HT des équipements ; 70 % du montant HT pour la vérification et la formation',
+    plafond:'25 000 € par établissement', plancher:'1 000 €',
+    cahier:[
+      'Acquisition ou rénovation d\'une enceinte de préparation ventilée à flux vertical descendant',
+      'Important : ces enceintes ne doivent pas être utilisées pour la pulvérisation de produits de revêtements organiques (apprêts, peintures, vernis) — voir plutôt Captage cabine de peinture pour cet usage',
+      'Objectif : réduire l\'exposition aux vapeurs de solvants organiques (nettoyage) et aux émanations de résines et mastics',
+      'Vérification des performances aérauliques, acoustiques, de l\'éclairage et de la continuité électrique/mise à la terre',
+      'Cahier des charges dédié « Enceinte - Préparation » (Annexe 4)',
+    ],
+    eligibilite:['Entreprises de 1 à 49 salariés, tous secteurs, régime général','Adhérent SPST, DUER à jour','Ne pas dépasser le minimis de 300 000 €','Pas de contrat de prévention en cours ni dans les 2 années précédentes'],
+    pieces:['Attestation de vigilance Urssaf (< 6 mois)','Attestation de non-assujettissement à la TVA (si concerné)','Déclaration sur l\'honneur "minimis"','RIB en PDF','Devis détaillé avec mention de conformité au cahier des charges'],
+    demarche:'Demande en ligne via net-entreprises.fr (Compte AT/MP), réservation recommandée avant achat.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-zone-preparation',
+  },
+  {
+    id:'captage-fumees-soudage', name:'Captage fumées de soudage (torches aspirantes, tables, cabines)', emoji:'🔥', category:'chimique',
+    aideNom:'Subvention Prévention « Captage fumées de soudage »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-fumees-soudage',
+    taux:'50 % du montant HT des équipements ; 70 % du montant HT pour la vérification des performances',
+    plafond:'25 000 €', plancher:'500 à 1 000 € selon les sources — <span class="to-verify">montant exact à confirmer</span>',
+    cahier:[
+      'Installations de captage localisé : torches aspirantes TIG, torches aspirantes MIG-MAG, dosserets aspirants, gabarits aspirants, bras aspirants, tables aspirantes, cabines/enceintes pour soudage robotisé (hottes aspirantes exclues)',
+      'Réseaux ou groupes aspirants avec rejet des fumées à l\'extérieur',
+      'Installations pour l\'introduction mécanique d\'air réchauffé en période froide (compensation des débits extraits)',
+      'En option, uniquement en complément d\'une installation de captage localisé : ventilation générale mécanisée (débit minimal 2 000 m³/h par soudeur), équilibreurs, potences, supports dévidoirs, vireurs, masques à adduction d\'air et cagoules ventilées',
+      'Pertinent pour Groupe Indigo Industrie (peinture industrielle/métallisation avec opérations de soudure associées) — <span class="to-verify">à confirmer selon les procédés réels utilisés sur site</span>',
+    ],
+    eligibilite:['Entreprises de 1 à 49 salariés, activités de constructions métalliques notamment','Régime général, DUERP à jour','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Attestation Urssaf de vigilance (< 6 mois)','Déclaration sur l\'honneur "minimis"','RIB','Devis/facture avec mention de conformité au cahier des charges','Attestation de vérification des performances aérauliques et acoustiques'],
+    demarche:'Demande en ligne sans réservation obligatoire via le Compte AT/MP sur net-entreprises.fr, ou réservation préalable recommandée.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-fumees-soudage',
+  },
+  {
+    id:'captage-fumees-diesel', name:'Captage fumées de moteurs diesel (engins, groupes électrogènes)', emoji:'🚛', category:'chimique',
+    aideNom:'Subvention Prévention « Captage fumées de diesel »',
+    aideLien:'https://www.ameli.fr/seine-et-marne/entreprise/sante-travail/aides-financieres/subventions-nationales/captage-fumees-diesel',
+    taux:'70 % du montant HT des sommes engagées pour les équipements et la vérification',
+    plafond:'25 000 €', plancher:'500 €',
+    cahier:['Installations de captage à la source des émissions de moteurs diesel (plus efficace qu\'une simple ventilation générale ou qu\'un EPI de type masque)','<span class="to-verify">Liste précise des équipements éligibles (buses d\'aspiration sur pot d\'échappement, réseaux, etc.) et cahier des charges détaillé : à vérifier auprès de la CARSAT / fiche ameli.fr dédiée</span>','Pertinent pour les engins de chantier et groupes électrogènes utilisés par Groupe Indigo'],
+    eligibilite:['Entreprises de 1 à 49 salariés, régime général','DUERP à jour','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Attestation Urssaf de vigilance (< 6 mois)','Déclaration sur l\'honneur "minimis"','RIB','Devis/facture avec mention de conformité au cahier des charges'],
+    demarche:'Demande en ligne via net-entreprises.fr (Compte AT/MP), réservation recommandée avant achat.',
+    source:'https://www.ameli.fr/seine-et-marne/entreprise/sante-travail/aides-financieres/subventions-nationales/captage-fumees-diesel',
+  },
+  {
+    id:'subvention-amiante', name:'Aspirateur THE, dispositif d\'air respirable, masques, unité de décontamination (amiante SS4)', emoji:'☣️', category:'chimique',
+    aideNom:'Subvention Prévention « Amiante »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/subvention-amiante',
+    taux:'70 % du montant HT des sommes engagées pour les équipements',
+    plafond:'25 000 € HT par entreprise', plancher:'1 000 € d\'achats HT',
+    cahier:[
+      'Aspirateur équipé d\'un filtre à Très Haute Efficacité (THE) doté d\'un système de changement de sac en sécurité',
+      'Dispositif de production et distribution d\'air de qualité respirable',
+      'Masque complet à adduction d\'air ou à ventilation assistée type TM3P (le nombre de masques financés est limité au nombre d\'attestations de compétence fournies)',
+      'Unité mobile de décontamination (portée, tractée ou autonome)',
+      'Concerne les interventions relevant de la sous-section 4 (SS4) : travaux d\'entretien, de maintenance ou d\'intervention sur matériaux/équipements amiantés — très pertinent pour la rénovation de bâtiments existants (ITE façade, toiture)',
+      'Formation au risque Amiante obligatoire : au moins 1 salarié formé par tranche de 5 salariés (dont le référent Amiante), par organisme certifié SS3 ou habilité/référencé SS4',
+    ],
+    eligibilite:[
+      'Entreprises de 1 à 49 salariés, régime général',
+      'Implantation en France métropolitaine ou DOM',
+      'Exclusion : entreprises certifiées (ou en cours de certification) pour les activités de confinement/retrait d\'amiante en sous-section 3 (SS3) par un organisme accrédité COFRAC',
+      'DUERP à jour, Urssaf à jour',
+      'Ne pas dépasser le minimis de 300 000 €',
+    ],
+    pieces:['Facture(s) avec mention de conformité au cahier des charges','Bon(s) de livraison','Relevés bancaires (IBAN, montants apparents)','Attestation de participation à la formation Amiante du référent','Attestation de compétence en cas d\'achat de masques','Convention de subventions (loi DCRA) si cumul > 23 000 €'],
+    demarche:'Option 1 : demande directe en ligne sur net-entreprises.fr (Compte AT/MP) avec toutes les pièces, versement sous quelques semaines si budget disponible. Option 2 : réservation préalable recommandée (confirmation sous 2 mois, puis 6 mois pour transmettre les justificatifs).',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/subvention-amiante',
+  },
+  {
+    id:'captage-poussieres-bois', name:'Captage poussières de bois (capteur / réseau / dépoussiéreur)', emoji:'🪵', category:'chimique',
+    aideNom:'Subventions « Captage poussières de bois » (Audit préalable, Capteur, Réseau, Dépoussiéreur)',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-poussieres-de-bois-reduire-les-risques-lies-l-inhalation-de-poussieres-de-bois',
+    taux:'<span class="to-verify">Taux exact applicable aux volets Capteur/Réseau/Dépoussiéreur non confirmé sur les fiches consultées</span> — la vérification/audit préalable est financée à 70 % du montant HT',
+    plafond:'25 000 €', plancher:'500 € de subvention minimum',
+    cahier:['Installation complète = jusqu\'à 3 demandes distinctes (Capteur, Réseau, Dépoussiéreur), chacune associée à un Audit préalable obligatoire si l\'installation n\'est pas neuve et complète','Capteur : dispositif(s) de captage des poussières lors de l\'usinage du bois','Réseau : conduits de ventilation équipés','Dépoussiéreur : installation de dépoussiérage (dépoussiéreur, ventilateur, équipements associés)','Vérification obligatoire des performances aérauliques, acoustiques et de la continuité électrique/mise à la terre par organisme accrédité indépendant'],
+    eligibilite:['Entreprises de 1 à 49 salariés, régime général','Ne pas dépasser le minimis de 300 000 €','Audit préalable obligatoire avant financement d\'une partie de l\'installation (sauf installation complète et neuve)'],
+    pieces:['Rapport d\'audit (grille dédiée)','Facture(s) acquittée(s)','Rapport de vérification des performances par organisme accrédité','Déclaration sur l\'honneur "minimis"'],
+    demarche:'Dépôt en ligne via net-entreprises.fr (Compte Entreprise), une demande distincte par partie de l\'installation.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-poussieres-de-bois-reduire-les-risques-lies-l-inhalation-de-poussieres-de-bois',
+  },
+  {
+    id:'risque-chimique-equipements', name:'Aspirateur de chantier classe L/M/H, armoire de sécurité ventilée, bac de rétention', emoji:'🧪', category:'chimique',
+    aideNom:'Subvention « Risque Chimique Equipements »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/aides-financieres/subventions-nationales/risque-chimique-equipements',
+    taux:'50 % du montant HT des équipements de captage/réduction d\'exposition ; 70 % du montant HT pour la vérification des sorbonnes de laboratoire',
+    plafond:'25 000 €', plancher:'1 000 € (500 € HT selon une source — <span class="to-verify">à confirmer</span>), soit un investissement minimum de 715 € HT',
+    cahier:['Aspirateur de chantier de classe L, M ou H','Fontaine de dégraissage biologique et fontaine lessivielle','Bac de rétention','Dispositif de brumisation pour abattage des poussières','Armoire de sécurité ventilée de stockage de produits chimiques (rejet extérieur ou caisson de filtration)','Sorbonne de laboratoire avec rejet extérieur et compensation des débits d\'air extraits','Équipement neuf, propriété de l\'entreprise (pas de leasing/location)'],
+    eligibilite:['Entreprises de 1 à 49 salariés, tous secteurs, régime général','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture(s) avec mention de conformité','Bon(s) de livraison','Relevés bancaires','Attestation sur l\'honneur de l\'employeur (information/formation)','Pour les sorbonnes : attestation ou rapport de vérification par organisme agréé'],
+    demarche:'Demande en ligne sans réservation obligatoire via net-entreprises.fr, avec toutes les pièces jointes. Versement sous réserve de disponibilité budgétaire.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/aides-financieres/subventions-nationales/risque-chimique-equipements',
+  },
+  {
+    id:'captage-reseau-haute-depression', name:'Réseau haute dépression pour outillages portatifs (ponçage, meulage)', emoji:'💨', category:'chimique',
+    aideNom:'Subvention Prévention « Captage réseau haute dépression »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-reseau-haute-depression',
+    taux:'50 % du montant HT des équipements ; 70 % du montant HT pour la formation et la vérification',
+    plafond:'25 000 €', plancher:'500 €',
+    cahier:[
+      'Objectif : réduire les risques liés à l\'inhalation des poussières émises lors de l\'utilisation d\'outillages portatifs (ponçage, meulage, travaux d\'entretien)',
+      'Machines portatives équipées de dispositifs de captage, raccordables au réseau centralisé d\'aspiration',
+      'Outils de nettoyage raccordables au réseau',
+      'Vérification des performances aérauliques, acoustiques et de la continuité électrique/mise à la terre',
+      'Formation à l\'entretien et à la maintenance des équipements financés',
+      'Cahier des charges dédié « Réseau HD outils portatifs » (Annexe 4) + protocole de mesure (Annexe 5)',
+      'Pertinent pour Groupe Indigo Industrie (ponçage/préparation de surfaces avant peinture industrielle)',
+    ],
+    eligibilite:['Entreprises de 1 à 49 salariés, régime général','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Attestation de vigilance Urssaf (< 6 mois)','Attestation de non-assujettissement à la TVA (si concerné)','Déclaration sur l\'honneur "minimis"','RIB en PDF','Devis détaillé avec mention de conformité au cahier des charges'],
+    demarche:'Demande en ligne directement dans l\'applicatif RESAFS, accessible depuis le Compte Entreprise sur net-entreprises.fr.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/captage-reseau-haute-depression',
+  },
+  {
+    id:'risque-chimique-formation-accompagnement', name:'Formation d\'une personne ressource risques chimiques / évaluation des risques chimiques par un prestataire', emoji:'📋', category:'chimique',
+    aideNom:'Subvention Prévention « Risques chimiques formation accompagnement »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/risques-chimiques-formation-accompagnement',
+    taux:'70 % du montant HT des sommes engagées pour la formation et/ou l\'évaluation', plafond:'25 000 €', plancher:'1 000 €',
+    cahier:[
+      'Prestation 1 : formation d\'une personne ressource "risques chimiques" salariée de l\'entreprise (au moins 14h, dispensée sur la base du référentiel INRS "Prévention des risques chimiques et CMR", par un formateur certifié INRS d\'un organisme référencé par une caisse régionale)',
+      'Prestation 2 : réalisation de l\'évaluation des risques chimiques de l\'établissement par un prestataire, débouchant sur un plan d\'actions daté',
+      'Les deux prestations sont finançables indépendamment ou conjointement',
+      'Ne finance pas directement l\'achat d\'équipements — complémentaire aux subventions "Captage" et "Risque Chimique Equipements"',
+    ],
+    eligibilite:['Entreprises de 1 à 49 salariés, tous secteurs, régime général','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Prestation 1 : attestation de participation (nom du salarié, de l\'entreprise, du formateur, de l\'organisme, durée et lieu de la formation)','Prestation 2 : attestation de compétences du prestataire, exemplaire daté de l\'évaluation des risques chimiques, plan d\'actions daté','Facture(s), bon(s) de livraison, relevés bancaires'],
+    demarche:'Demande directe en ligne sur net-entreprises.fr (Compte AT/MP) avec toutes les pièces justificatives.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-risques-chimiques/risques-chimiques-formation-accompagnement',
+  },
+
+  // ============ LOCAUX / TRAJETS ============
+  {
+    id:'locaux-plus-surs', name:'Construction / rénovation de locaux (accès sécurisé, éclairage, acoustique)', emoji:'🏢', category:'locaux',
+    aideNom:'Subvention régionale « Locaux + sûrs » (Carsat Sud-Est)',
+    aideLien:'https://www.carsat-sudest.fr/home/entreprises/prevenir-vos-risques-pros/financer-vos-actions-de-preventi/subv-1-49-salaries/locaux-plus-surs.html',
+    taux:'50 % de l\'investissement HT (dont 50 % pour l\'absorption acoustique des locaux)', plafond:'25 000 € HT', plancher:'500 à 1 000 € selon les sources — <span class="to-verify">à confirmer auprès de la CARSAT Sud-Est</span>',
+    cahier:['Protections collectives contre les chutes de hauteur et/ou accès sécurisé','Circulations extérieures et séparation des flux pour un parking salarié sécurisé','Éclairage naturel : vue extérieure, éclairage zénithal/latéral (hors locaux administratifs)','Absorption acoustique des locaux de travail (hors locaux administratifs)','Chaque point répond à un cahier des charges dédié (annexes 3.1 à 3.4)','Démarche fondée sur les 10 points clés INRS (ED 6096)'],
+    eligibilite:['Entreprises de 1 à 49 salariés, régime général','Aide mobilisable jusqu\'au 15 octobre 2028 (Carsat Sud-Est)','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Formulaire de demande via le Compte AT/MP','Devis détaillés conformes aux cahiers des charges','Attestation du chef d\'entreprise','Factures acquittées, attestation Urssaf à jour'],
+    demarche:'Réservation en ligne via le Compte AT/MP sur net-entreprises.fr. Confirmation sous 2 mois maximum ; bons de commande à transmettre dans les 2 mois pour valider définitivement la réservation.',
+    source:'https://www.carsat-sudest.fr/home/entreprises/prevenir-vos-risques-pros/financer-vos-actions-de-preventi/subv-1-49-salaries/locaux-plus-surs.html',
+  },
+  {
+    id:'trajets-plus-surs', name:'Sécurisation des trajets domicile-travail et déplacements professionnels', emoji:'🚗', category:'locaux',
+    aideNom:'Subvention régionale « Trajets + sûrs » (Carsat Sud-Est)',
+    aideLien:'https://www.carsat-sudest.fr/home/entreprises/prevenir-vos-risques-pros/financer-vos-actions-de-preventi/subv-1-49-salaries/trajets-plus-surs.html',
+    taux:'<span class="to-verify">Taux non communiqué dans les pages consultées des conditions d\'attribution — à vérifier auprès de la CARSAT</span>',
+    plafond:'<span class="to-verify">à vérifier auprès de la CARSAT</span>', plancher:'<span class="to-verify">à vérifier auprès de la CARSAT</span>',
+    cahier:['Objectif confirmé : encourager le report modal vers les modes de transport les plus sûrs (vélos, EDPM) pour les trajets domicile-travail et déplacements professionnels','Démarche organisationnelle plutôt qu\'achat d\'équipement seul : auto-évaluation obligatoire, diagnostic et plan d\'action réalisés par un prestataire externe, politique d\'incitation à l\'usage des modes de transport sûrs','<span class="to-verify">Liste précise des investissements/équipements finançables (ex. aménagements vélo, EDPM) non confirmée dans les pages consultées — à vérifier auprès de la CARSAT</span>'],
+    eligibilite:[
+      'Sociétés et associations (fonction publique exclue)',
+      'Implantées en régions PACA (04, 05, 06, 13, 2A, 2B, 83, 84) et Corse',
+      'Cotisant au régime général en tant qu\'employeur',
+      'Effectif national compris entre 1 et 49 salariés (selon le SIREN)',
+      'À jour des cotisations AT/MP',
+      'Ne pas dépasser le plafond de minimis de 300 000 €',
+    ],
+    pieces:['Attestation de fin d\'auto-évaluation d\'évaluation (OBLIGATOIRE)','Attestation d\'existence d\'une politique d\'incitation en faveur des modes de transport les plus sûrs (annexe 3)','Diagnostic et plan d\'action réalisés par le prestataire externe','Attestation de non prise en charge par les collectivités territoriales (annexe 4)'],
+    demarche:'Demande via le Compte AT/MP sur net-entreprises.fr. Deux voies possibles : avec réservation (réservation → bon de commande → versement) ou sans réservation (versement direct). L\'attestation de fin d\'auto-évaluation est exigée dans tous les cas.',
+    source:'https://www.carsat-sudest.fr/home/entreprises/prevenir-vos-risques-pros/financer-vos-actions-de-preventi/subv-1-49-salaries/trajets-plus-surs.html',
+  },
+  {
+    id:'bungalow-chantier', name:'Bungalow de chantier mobile et autonome (WC, lave-mains, chauffage)', emoji:'🏠', category:'locaux',
+    aideNom:'Subvention Prévention « TOP BTP »',
+    aideLien:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+    taux:'50 % du montant HT', plafond:'25 000 € HT', plancher:'1 000 € (500 € HT selon d\'autres sources — <span class="to-verify">à vérifier</span>)',
+    cahier:['Bungalows de chantier mobiles et autonomes, isolés et chauffés, destinés à héberger le personnel','Comportant WC et lave-mains','Objectif : améliorer l\'organisation et les conditions de travail sur les chantiers (hygiène, ambiances thermiques/chimiques, TMS induits)','Coffrets électriques de chantier également concernés','Conforme au cahier des charges annexé aux conditions d\'attribution TOP BTP'],
+    eligibilite:['Entreprises de 1 à 49 salariés du BTP (CTN B), constructeurs de maisons individuelles','Régime général, DUERP à jour','Ne pas dépasser le minimis de 300 000 €'],
+    pieces:['Facture ou devis conforme au cahier des charges','Attestation Urssaf de vigilance','Déclaration sur l\'honneur "minimis"','RIB','Justificatif de formation du personnel (le cas échéant)'],
+    demarche:'Réservation en ligne recommandée sur net-entreprises.fr avant achat, ou demande directe selon disponibilité budgétaire.',
+    source:'https://www.ameli.fr/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subventions-construction/top-btp',
+  },
+
+  // ============ FORMATION & ACCOMPAGNEMENT (RPS) ============
+  {
+    id:'formation-prevention', name:'Formations reconnues par la branche AT/MP (prévention des risques professionnels)', emoji:'🎓', category:'formation',
+    aideNom:'Subvention Prévention « Formation »',
+    aideLien:'https://www.ameli.fr/bouches-du-rhone/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subvention-formation/subvention-formation',
+    taux:'70 % du montant HT des sommes engagées pour les formations réalisées, non prises en charge par l\'OPCO. Si l\'OPCO prend en charge une partie, la subvention est calculée sur le reste à charge de l\'entreprise',
+    plafond:'25 000 € (plafond standard des Subventions Prévention — <span class="to-verify">montant exact propre à ce dispositif spécifique à confirmer</span>)',
+    plancher:'500 €',
+    cahier:[
+      'Objectif : faciliter l\'accès des entreprises éligibles à des formations reconnues par la branche AT/MP, pour structurer des démarches durables de prévention',
+      'Formations dispensées par un organisme faisant l\'objet d\'un référencement en cours de validité par une caisse régionale (liste disponible dans les "Documents utiles" de la fiche ameli.fr)',
+      'Les formations peuvent comprendre des temps d\'accompagnement intersession en entreprise',
+      'Important : les formations liées à la prévention des TMS (génériques et sectorielles) sont financées par la subvention Prévention des risques ergonomiques (FIPU), pas par cette subvention "Formation" — de même certaines formations sont intégrées à TOP BTP ou Amiante avec leurs propres listes',
+    ],
+    eligibilite:['Entreprises de 1 à 49 salariés, régime général','DUERP à jour','Ne pas bénéficier d\'un contrat de prévention en cours (ni dans les 2 ans)','Ne pas dépasser le plafond de minimis de 300 000 €'],
+    pieces:['<span class="to-verify">à vérifier précisément — probablement attestation de participation délivrée par l\'organisme référencé + facture/justificatif de paiement (déduction faite de la prise en charge OPCO le cas échéant)</span>'],
+    demarche:'Dépôt en ligne via net-entreprises.fr (Compte Entreprise), comme les autres Subventions Prévention.',
+    source:'https://www.ameli.fr/bouches-du-rhone/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subvention-formation/subvention-formation',
+  },
+  {
+    id:'rps-accompagnement', name:'Accompagnement par un consultant référencé (prévention des risques psychosociaux)', emoji:'🧠', category:'formation',
+    aideNom:'Subvention Prévention « RPS Accompagnement »',
+    aideLien:'https://www.ameli.fr/vaucluse/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subvention-risques-psychosociaux/rps-accompagnement',
+    taux:'70 % du montant HT des sommes engagées pour les prestations d\'accompagnement',
+    plafond:'25 000 € par entreprise (certaines caisses régionales appliquent en complément un sous-plafond de 15 000 € par prestation — <span class="to-verify">à confirmer pour la Carsat Sud-Est spécifiquement</span>)',
+    plancher:'500 € à 1 000 € selon la version des conditions d\'attribution consultée — <span class="to-verify">montant exact actuellement en vigueur à confirmer</span>',
+    cahier:[
+      'Prestation 1 : diagnostic / repérage des facteurs de risques psychosociaux (RPS), et accompagnement à l\'élaboration du plan d\'action',
+      'Prestation 2 : accompagnement par le consultant à la mise en œuvre du plan d\'action, à son suivi et à son évaluation',
+      'Les deux prestations sont cumulables, dans une même demande ou deux demandes séparées ; la prestation 1 peut être financée isolément',
+      'La prestation doit obligatoirement être réalisée par un consultant référencé par l\'Assurance Maladie – Risques professionnels (liste disponible auprès des caisses Carsat/Cramif/CGSS) — la prestation ne peut pas être sous-traitée',
+      'Hors expertise CSE',
+    ],
+    eligibilite:[
+      'Entreprises de 1 à 49 salariés (effectif national SIREN)',
+      'Cotisant au régime général de la Sécurité sociale en tant qu\'employeur',
+      'À jour des cotisations AT/MP',
+      'Exclusion : établissements de la fonction publique territoriale ou hospitalière',
+      'Tous secteurs d\'activité',
+      'Ne pas dépasser le plafond de minimis de 300 000 €',
+    ],
+    pieces:['Formulaire de demande de subvention','Devis détaillé du consultant référencé','Engagement de l\'employeur dans la démarche','Attestation Urssaf de vigilance (< 6 mois)','Déclaration sur l\'honneur "minimis"','RIB','Questionnaire de fin de démarche (pour la prestation 2, le cas échéant)'],
+    demarche:'Réservation en ligne via le Compte AT/MP sur net-entreprises.fr recommandée (confirmation sous 2 mois maximum, puis 6 mois pour transmettre les justificatifs) ; une demande directe sans réservation est également possible selon disponibilité budgétaire.',
+    source:'https://www.ameli.fr/vaucluse/entreprise/sante-travail/prevention/aides-financieres/subventions-1-50-salaries/subvention-risques-psychosociaux/rps-accompagnement',
+  },
+];
+
+let activeFilter = 'all';
+let currentSearch = '';
+
+// ============ ONGLETS ============
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const view = btn.dataset.view;
+    document.getElementById('homeView').style.display = view==='equip' ? 'block' : 'none';
+    document.getElementById('detailView').style.display = 'none';
+    document.getElementById('recapView').style.display = view==='recap' ? 'block' : 'none';
+    if(view==='recap') renderRecap();
+    window.scrollTo(0,0);
+  });
+});
+
+function renderRecap(){
+  const container = document.getElementById('recapView');
+  const groups = {};
+  EQUIPMENTS.forEach(eq=>{
+    const key = eq.aideNom.replace(/<[^>]+>/g,'').trim();
+    if(!groups[key]){
+      groups[key] = {
+        aideNom: eq.aideNom,
+        taux: eq.taux, plafond: eq.plafond, plancher: eq.plancher,
+        source: eq.source, sourceComplementaire: eq.sourceComplementaire,
+        categories: new Set(), items: [],
+      };
+    }
+    const cat = CATEGORIES.find(c=>c.id===eq.category);
+    if(cat) groups[key].categories.add(cat.id);
+    groups[key].items.push(eq.name);
+  });
+
+  const sortedKeys = Object.keys(groups).sort((a,b)=>a.localeCompare(b,'fr'));
+
+  let html = `<div class="recap-intro">Vue synthétique de toutes les subventions CARSAT identifiées, regroupées par aide (indépendamment de la catégorie de risque). Pour le détail complet d'un équipement (cahier des charges, pièces justificatives, démarche), utilisez l'onglet « Par équipement ».</div>`;
+
+  html += `
+    <div class="contrat-prevention-card">
+      <div class="cp-title">🤝 Contrat de prévention <span class="cp-badge">Dispositif différent — pas une Subvention Prévention</span></div>
+      <div class="cp-body">
+        Contrairement aux Subventions Prévention listées ci-dessous (financement d'équipements/formations sur devis ou facture, plafonné, par ordre d'arrivée), le <strong>Contrat de prévention</strong> est une convention signée entre l'entreprise et la Carsat Sud-Est pour financer un <strong>projet global</strong> d'amélioration de la santé et de la sécurité au travail (matériels, formations, conseil en organisation), avec une visite sur site systématique de l'interlocuteur prévention.
+        <ul>
+          <li><strong>Conditions d'éligibilité :</strong> entreprises de moins de 200 salariés relevant du régime général de la Sécurité sociale</li>
+          <li>L'organisation professionnelle du secteur d'activité de l'entreprise doit avoir signé une <strong>Convention Nationale d'Objectifs (CNO)</strong> avec l'Assurance Maladie – Risques professionnels, fixant un programme de prévention spécifique à la branche (BTP notamment) — <span class="to-verify">à vérifier si le secteur d'activité précis de chaque entité Groupe Indigo est couvert par une CNO en vigueur</span></li>
+          <li>L'entreprise doit envisager un projet global d'investissement en prévention (et non un achat isolé)</li>
+          <li><strong>Incompatibilité :</strong> une entreprise ne peut pas cumuler un contrat de prévention en cours (ou dans les 2 années précédentes) avec la plupart des Subventions Prévention listées dans cette application — il faut donc choisir entre les deux voies selon la nature du projet</li>
+        </ul>
+        <strong>Démarche :</strong> contacter la Carsat Sud-Est via le formulaire de contact entreprises, en précisant que la demande concerne « le contrat de prévention ». Un interlocuteur prévention en région accompagne ensuite la définition du projet et de la convention.
+      </div>
+      <a class="cp-link" href="https://www.ameli.fr/entreprise/sante-travail/aides-financieres/contrat-prevention" target="_blank">🔗 Fiche officielle « Contrats de prévention » (ameli.fr)</a>
+      &nbsp;·&nbsp;
+      <a class="cp-link" href="https://www.carsat-sudest.fr/home/entreprises/nous-contacter/formulaire-contact-entreprises.html" target="_blank">📩 Formulaire de contact Carsat Sud-Est</a>
+    </div>
+  `;
+
+  sortedKeys.forEach(key=>{
+    const g = groups[key];
+    const catTags = Array.from(g.categories).map(id=>{
+      const cat = CATEGORIES.find(c=>c.id===id);
+      return cat ? `<span class="recap-cat-tag">${cat.icon} ${cat.label}</span>` : '';
+    }).join('');
+
+    html += `
+      <div class="recap-card">
+        <div class="recap-head">
+          <div class="recap-title">${g.aideNom}</div>
+          <div class="recap-cats">${catTags}</div>
+        </div>
+        <div class="recap-taux">
+          <div class="item"><div class="label">Taux</div><div class="val">${g.taux}</div></div>
+          <div class="item"><div class="label">Plafond</div><div class="val">${g.plafond}</div></div>
+          <div class="item"><div class="label">Plancher</div><div class="val">${g.plancher}</div></div>
+        </div>
+        <div class="recap-finance">
+          <strong>Équipements / actions financés :</strong>
+          <ul>${g.items.map(n=>`<li>${n}</li>`).join('')}</ul>
+        </div>
+        <a class="recap-link" href="${g.source}" target="_blank">🔗 Fiche officielle</a>
+        ${g.sourceComplementaire ? ` &nbsp;·&nbsp; <a class="recap-link" href="${g.sourceComplementaire}" target="_blank">📄 Liste du matériel (annexe)</a>` : ''}
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+function renderChips(){
+  const container = document.getElementById('filterChips');
+  const all = [{id:'all', label:'Tous', icon:'📋'}, ...CATEGORIES];
+  container.innerHTML = all.map(c => `<div class="chip ${c.id===activeFilter?'active':''}" data-cat="${c.id}">${c.icon} ${c.label}</div>`).join('');
+  container.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{ activeFilter = chip.dataset.cat; renderChips(); renderGrid(); });
+  });
+}
+
+function matchesSearch(eq, term){
+  if(!term) return true;
+  const haystack = (eq.name + ' ' + eq.aideNom.replace(/<[^>]+>/g,'') + ' ' + (eq.keywords||'')).toLowerCase();
+  const words = term.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return words.every(w => haystack.includes(w));
+}
+
+function renderGrid(){
+  const container = document.getElementById('gridContainer');
+  const cats = activeFilter==='all' ? CATEGORIES : CATEGORIES.filter(c=>c.id===activeFilter);
+  let html = '';
+  let totalShown = 0;
+
+  cats.forEach(cat=>{
+    const items = EQUIPMENTS.filter(eq => eq.category===cat.id && matchesSearch(eq, currentSearch));
+    if(items.length===0) return;
+    totalShown += items.length;
+    html += `
+      <div class="category-block">
+        <div class="category-title">
+          <span class="icon">${cat.icon}</span>
+          <h2>${cat.label}</h2>
+          <span class="count">(${items.length})</span>
+        </div>
+        <div class="grid">
+          ${items.map(eq=>`
+            <div class="card" data-id="${eq.id}">
+              <span class="emoji">${eq.emoji}</span>
+              <span class="name">${eq.name}</span>
+              <span class="aide-name">${eq.aideNom.replace(/<[^>]+>/g,'')}</span>
+              <span class="tag">${eq.taux.replace(/<[^>]+>/g,'').split('—')[0].split('(')[0].trim()}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  });
+
+  if(totalShown===0){
+    html = `<div class="empty-state">Aucun équipement ne correspond à votre recherche.<br>Essayez un autre terme (ex. "chariot", "échafaudage", "peinture", "amiante"...).</div>`;
+  }
+
+  container.innerHTML = html;
+  container.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', ()=> showDetail(card.dataset.id));
+  });
+}
+
+function calcSubvention(taux){
+  const match = taux.match(/(\d+)\s*%/);
+  if(!match) return null;
+  return { pct: parseInt(match[1],10) };
+}
+
+function showDetail(id){
+  const eq = EQUIPMENTS.find(e=>e.id===id);
+  if(!eq) return;
+  const cat = CATEGORIES.find(c=>c.id===eq.category);
+  const pctInfo = calcSubvention(eq.taux);
+
+  document.getElementById('homeView').style.display = 'none';
+  const detail = document.getElementById('detailView');
+  detail.style.display = 'block';
+
+  detail.innerHTML = `
+    <button class="back-btn" id="backBtn">← Retour à la liste des équipements</button>
+    <div class="detail-card" id="printArea">
+      <div class="detail-header">
+        <div class="titleblock">
+          <span class="emoji-big">${eq.emoji}</span>
+          <div>
+            <div class="subcat">${cat.icon} ${cat.label}</div>
+            <h2>${eq.name}</h2>
+          </div>
+        </div>
+        <button class="print-btn" id="printBtn">🖨️ Imprimer la fiche</button>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="num">1</span>Nom de l'aide CARSAT</h3>
+        <div class="content aide-name-big">${eq.aideNom}</div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="num">2</span>Taux / montant de subvention</h3>
+        <div class="taux-box">
+          <div class="item"><div class="label">Taux</div><div class="val">${eq.taux}</div></div>
+          <div class="item"><div class="label">Plafond</div><div class="val">${eq.plafond}</div></div>
+          <div class="item"><div class="label">Plancher</div><div class="val">${eq.plancher}</div></div>
+        </div>
+      </div>
+
+      ${pctInfo ? `
+      <div class="section-block simulator">
+        <h3 style="color:var(--dark)">💶 Simulation rapide</h3>
+        <div class="row">
+          <div>
+            <label>Montant du projet envisagé (€ HT)</label>
+            <input type="number" id="simInput" placeholder="Ex. 5000" min="0">
+          </div>
+          <div class="result" id="simResult">
+            <div class="big">—</div>
+            <div class="small">Saisissez un montant pour estimer la subvention</div>
+          </div>
+        </div>
+        <div class="warn">⚠️ Estimation indicative basée sur le taux de ${pctInfo.pct}% affiché ci-dessus, dans la limite du plafond mentionné. Le montant réel dépend de la vérification du dossier par la Carsat et de la disponibilité budgétaire.</div>
+      </div>` : `
+      <div class="section-block"><div class="to-verify">Simulateur indisponible : taux non confirmé pour cet équipement — voir mention "à vérifier auprès de la CARSAT" ci-dessus.</div></div>`}
+
+      <div class="section-block">
+        <h3><span class="num">3</span>Cahier des charges de l'équipement</h3>
+        <div class="content"><ul>${eq.cahier.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="num">4</span>Conditions d'éligibilité entreprise</h3>
+        <div class="content"><ul>${eq.eligibilite.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="num">5</span>Pièces justificatives à fournir</h3>
+        <div class="content"><ul>${eq.pieces.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="num">6</span>Démarche</h3>
+        <div class="content">${eq.demarche}</div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="num">7</span>Source officielle</h3>
+        <a class="source-link" href="${eq.source}" target="_blank">🔗 Consulter la fiche officielle (ameli.fr / carsat-sudest.fr)</a>
+        ${eq.sourceComplementaire ? `<br><br><a class="source-link" href="${eq.sourceComplementaire}" target="_blank">📄 Liste détaillée du matériel éligible (annexe PDF)</a>` : ''}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('backBtn').addEventListener('click', showHome);
+  document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+  if(pctInfo){
+    const simInput = document.getElementById('simInput');
+    simInput.addEventListener('input', ()=>{
+      const montant = parseFloat(simInput.value) || 0;
+      const plafondMatch = eq.plafond.match(/([\d\s]+)\s*€/);
+      const plafondVal = plafondMatch ? parseInt(plafondMatch[1].replace(/\s/g,''),10) : Infinity;
+      let subvention = montant * pctInfo.pct/100;
+      let capped = false;
+      if(subvention > plafondVal){ subvention = plafondVal; capped = true; }
+      const resultDiv = document.getElementById('simResult');
+      if(montant>0){
+        resultDiv.innerHTML = `
+          <div class="big">${subvention.toLocaleString('fr-FR',{maximumFractionDigits:0})} €</div>
+          <div class="small">${pctInfo.pct}% de ${montant.toLocaleString('fr-FR')} € HT${capped?' — plafonné au montant maximum de la subvention':''}</div>
+        `;
+      } else {
+        resultDiv.innerHTML = `<div class="big">—</div><div class="small">Saisissez un montant pour estimer la subvention</div>`;
+      }
+    });
+  }
+
+  window.scrollTo(0,0);
+}
+
+function showHome(){
+  document.getElementById('detailView').style.display = 'none';
+  document.getElementById('homeView').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  currentSearch = e.target.value;
+  renderGrid();
+});
+
+renderChips();
+renderGrid();
+</script>
+</body>
+</html>
